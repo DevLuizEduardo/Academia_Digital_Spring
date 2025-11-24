@@ -9,4 +9,16 @@ public class AlunoUpdateForm {
   private String bairro;
 
   private LocalDate dataDeNascimento;
+
+    public String getNome() {
+        return nome;
+    }
+
+    public String getBairro() {
+        return bairro;
+    }
+
+    public LocalDate getDataDeNascimento() {
+        return dataDeNascimento;
+    }
 }

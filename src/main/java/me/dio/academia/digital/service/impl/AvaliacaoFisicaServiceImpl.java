@@ -35,7 +35,11 @@ public class AvaliacaoFisicaServiceImpl implements IAvaliacaoFisicaService {
 
   @Override
   public AvaliacaoFisica get(Long id) {
-    return null;
+      AvaliacaoFisica  avaliacaoFisica = avaliacaoFisicaRepository.findById(id)
+              .orElseThrow(()-> new RuntimeException("Avaliação não encontrada"));
+
+
+      return avaliacaoFisica;
   }
 
   @Override
@@ -46,11 +50,21 @@ public class AvaliacaoFisicaServiceImpl implements IAvaliacaoFisicaService {
 
   @Override
   public AvaliacaoFisica update(Long id, AvaliacaoFisicaUpdateForm formUpdate) {
-    return null;
+      AvaliacaoFisica  avaliacaoFisica = avaliacaoFisicaRepository.findById(id)
+              .orElseThrow(()-> new RuntimeException("Avaliação não encontrada"));
+
+      avaliacaoFisica.setAltura(formUpdate.getAltura());
+      avaliacaoFisica.setPeso(formUpdate.getPeso());
+
+
+
+      return avaliacaoFisicaRepository.save(avaliacaoFisica);
   }
 
   @Override
   public void delete(Long id) {
+
+      avaliacaoFisicaRepository.deleteById(id);
 
   }
 }
